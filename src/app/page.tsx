@@ -84,9 +84,14 @@ export default function Home() {
           <span className="hidden rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-400 sm:block">⌘ K</span>
         </label>
         <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-300">
-          {["Marketplace", "Sell Account", "Orders", "Support"].map((item, index) => (
-            <a className={`rounded-xl px-4 py-3 ${index === 0 ? "bg-blue-500/15 text-white ring-1 ring-blue-500/30" : "hover:bg-white/5"}`} href={`#${item.toLowerCase().replaceAll(" ", "-")}`} key={item}>
-              {item}
+          {[
+            { label: "Marketplace", href: "/marketplace" },
+            { label: "Sell Account", href: "/sell-account" },
+            { label: "Orders", href: "/orders" },
+            { label: "Support", href: "/support" }
+          ].map((item) => (
+            <a className="rounded-xl px-4 py-3 hover:bg-white/5" href={item.href} key={item.label}>
+              {item.label}
             </a>
           ))}
           <Bell className="h-5 w-5" />
@@ -111,8 +116,8 @@ export default function Home() {
               Secure escrow, Mobile Money, Bank Transfer, Visa card payments, seller verification, dispute protection, and encrypted account-transfer flow.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#marketplace" className="rounded-2xl bg-blue-600 px-5 py-3 font-bold shadow-glow">Buy Game Account</a>
-              <a href="#sell-account" className="rounded-2xl border border-line bg-white/5 px-5 py-3 font-bold">Sell Game Account</a>
+              <a href="/marketplace" className="rounded-2xl bg-blue-600 px-5 py-3 font-bold shadow-glow">Buy Game Account</a>
+              <a href="/sell-account" className="rounded-2xl border border-line bg-white/5 px-5 py-3 font-bold">Sell Game Account</a>
             </div>
             <div className="mt-7 grid gap-3 sm:grid-cols-4">
               {heroPayments.map(({ title, copy, Icon }) => (
