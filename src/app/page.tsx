@@ -3,19 +3,15 @@ import {
   BadgeCheck,
   Banknote,
   Bell,
-  ChartNoAxesCombined,
   CheckCircle2,
   ChevronDown,
   CreditCard,
   Database,
-  Gamepad2,
   Headphones,
   Heart,
   Landmark,
   LockKeyhole,
-  MessageSquare,
   PackageCheck,
-  Phone,
   Search,
   ShieldCheck,
   ShoppingCart,
@@ -39,13 +35,12 @@ const trustItems = [
   { title: "Verified Sellers", copy: "KYC and account proof review", Icon: ShieldCheck },
   { title: "Buyer Protection", copy: "Escrow before seller payout", Icon: LockKeyhole },
   { title: "Dispute Resolution", copy: "Admin reviews evidence", Icon: AlertTriangle },
-  { title: "In-App Chat", copy: "Warnings against scam messages", Icon: MessageSquare },
   { title: "Fraud Detection", copy: "Reports and listing moderation", Icon: BadgeCheck },
   { title: "Admin Logs", copy: "Every admin action is recorded", Icon: Database }
 ];
 
 const dashboardCards = [
-  { title: "Buyer Dashboard", items: ["Browse accounts", "My orders", "Payment history", "Dispute center", "Wishlist", "Messages"] },
+  { title: "Buyer Dashboard", items: ["Browse accounts", "My orders", "Payment history", "Dispute center", "Wishlist", "Profile settings"] },
   { title: "Seller Dashboard", items: ["Create listing", "Manage listings", "Pending orders", "Wallet balance", "Withdrawal requests", "Verification status"] },
   { title: "Admin Dashboard", items: ["Approve listings", "Resolve disputes", "Payment oversight", "Platform settings", "User management", "Analytics charts"] }
 ];
@@ -89,7 +84,7 @@ export default function Home() {
           <span className="hidden rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-400 sm:block">⌘ K</span>
         </label>
         <nav className="flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-300">
-          {["Marketplace", "Sell Account", "Orders", "Messages", "Support"].map((item, index) => (
+          {["Marketplace", "Sell Account", "Orders", "Support"].map((item, index) => (
             <a className={`rounded-xl px-4 py-3 ${index === 0 ? "bg-blue-500/15 text-white ring-1 ring-blue-500/30" : "hover:bg-white/5"}`} href={`#${item.toLowerCase().replaceAll(" ", "-")}`} key={item}>
               {item}
             </a>
@@ -204,8 +199,9 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-          {listings.map((listing) => (
+        {listings.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+            {listings.map((listing) => (
             <article className="overflow-hidden rounded-3xl border border-line bg-[#071326] shadow-glow" key={listing.id}>
               <div className="relative h-40 bg-cover bg-center" style={{ backgroundImage: `url(${listing.image})` }}>
                 <span className="absolute left-3 top-3 rounded-lg bg-red-500 px-2 py-1 text-xs font-black">{listing.badge}</span>
@@ -227,8 +223,17 @@ export default function Home() {
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid min-h-64 place-items-center rounded-3xl border border-dashed border-blue-400/25 bg-white/[0.025] p-8 text-center">
+            <div>
+              <ShieldCheck className="mx-auto h-12 w-12 text-blue-400" />
+              <h3 className="mt-4 text-2xl font-black">No accounts uploaded yet</h3>
+              <p className="mt-2 max-w-xl text-sm text-slate-400">Listings, screenshots, videos, and proof will appear only after real users submit them.</p>
+            </div>
+          </div>
+        )}
       </section>
 
       <section id="sell-account" className="mt-4 grid gap-4 xl:grid-cols-[1fr_0.9fr]">
@@ -246,12 +251,12 @@ export default function Home() {
         <div className="premium-card rounded-3xl p-6">
           <h2 className="text-2xl font-black">Sensitive Transfer Security</h2>
           <div className="mt-4 rounded-2xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-100">
-            Do not post Gmail passwords, recovery emails, phone numbers, or verification codes in public listings or chats.
+            Do not post Gmail passwords, recovery emails, phone numbers, or verification codes in public listings.
           </div>
           <div className="mt-4 grid gap-3 text-sm text-slate-300">
             <p><LockKeyhole className="mr-2 inline h-4 w-4 text-cyan" /> Transfer instructions are encrypted.</p>
             <p><ShieldCheck className="mr-2 inline h-4 w-4 text-mint" /> Buyer sees them only after successful escrow payment.</p>
-            <p><AlertTriangle className="mr-2 inline h-4 w-4 text-amber" /> Chat warns users about off-platform payments and sensitive codes.</p>
+            <p><AlertTriangle className="mr-2 inline h-4 w-4 text-amber" /> The platform warns users about off-platform payments and sensitive codes.</p>
           </div>
         </div>
       </section>
@@ -286,24 +291,6 @@ export default function Home() {
               <strong className="mt-2 block text-xl text-white">{value}</strong>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="messages" className="mt-4 grid gap-4 xl:grid-cols-[0.8fr_1.2fr]">
-        <div className="premium-card rounded-3xl p-6">
-          <h2 className="text-xl font-black">In-App Messaging Safety</h2>
-          <p className="mt-2 text-slate-400">Chats are for questions, proof requests, order updates, and dispute evidence. They should not be used to bypass payment.</p>
-          <div className="mt-4 rounded-2xl border border-amber/20 bg-amber/10 p-4 text-sm text-amber-100">
-            Scam warning: messages containing passwords, recovery codes, WhatsApp payment requests, or direct payment language should be blocked or flagged.
-          </div>
-        </div>
-        <div className="premium-card rounded-3xl p-6">
-          <h2 className="text-xl font-black">Dispute Review</h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
-            {["Fake account", "Login fails", "Seller refuses transfer", "Account recovered after purchase", "Missing skins or coins", "Payment confirmation mismatch"].map((reason) => (
-              <div className="rounded-2xl border border-line bg-white/5 p-3 text-sm text-slate-300" key={reason}>{reason}</div>
-            ))}
-          </div>
         </div>
       </section>
 

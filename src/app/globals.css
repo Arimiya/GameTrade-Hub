@@ -86,3 +86,23 @@ textarea {
   background: rgba(96, 165, 250, 0.25);
   border-radius: 999px;
 }
+
+@media (max-width: 640px) {
+  body {
+    background:
+      radial-gradient(circle at 35% 0%, rgba(37, 99, 235, 0.24), transparent 32%),
+      linear-gradient(180deg, #020712 0%, #04101f 100%);
+  }
+
+  .hero-art {
+    background:
+      linear-gradient(180deg, rgba(3, 8, 22, 0.96), rgba(3, 8, 22, 0.72)),
+      url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=75");
+    background-position: center top;
+  }
+
+  .premium-card,
+  .glass {
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+  }
+}
